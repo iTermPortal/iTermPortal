@@ -9,6 +9,7 @@ TERMINAL_SCRIPT_SOURCES=(
   "$ROOT_DIR/applescript/terminals/Terminal.applescript"
   "$ROOT_DIR/applescript/terminals/Ghostty.applescript"
   "$ROOT_DIR/applescript/terminals/Warp.applescript"
+  "$ROOT_DIR/applescript/terminals/Rex.applescript"
 )
 HELPER_SOURCE="$ROOT_DIR/swift/ITermPortalStatusBar.swift"
 GHOSTTY_SERVICE_HELPER_SOURCE="$ROOT_DIR/swift/GhosttyServiceLauncher.swift"

@@ -147,6 +147,11 @@ on launchTerminal(targetPath)
 		return
 	end if
 
+	if preferredTerminal is "Rex" then
+		my launchRex(targetPath, openMode)
+		return
+	end if
+
 	my launchFallbackTerminal(preferredTerminal, targetPath, openMode)
 end launchTerminal
 

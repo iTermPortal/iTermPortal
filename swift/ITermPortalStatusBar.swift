@@ -16,7 +16,8 @@ private let terminalOptions: [TerminalOption] = [
     TerminalOption(title: "Terminal", appName: "Terminal", bundleIdentifier: "com.apple.Terminal"),
     TerminalOption(title: "iTerm2", appName: "iTerm", bundleIdentifier: "com.googlecode.iterm2"),
     TerminalOption(title: "Ghostty", appName: "Ghostty", bundleIdentifier: "com.mitchellh.ghostty"),
-    TerminalOption(title: "Warp", appName: "Warp", bundleIdentifier: "dev.warp.Warp-Stable")
+    TerminalOption(title: "Warp", appName: "Warp", bundleIdentifier: "dev.warp.Warp-Stable"),
+    TerminalOption(title: "Rex", appName: "Rex", bundleIdentifier: "com.superlogical.rex")
 ]
 
 private let openModeOptions: [OpenModeOption] = [
