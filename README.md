@@ -8,6 +8,7 @@ Behavior:
 - If a file is selected, Terminal opens in that file's parent folder.
 - The app runs without a Dock icon (`LSUIElement=true`).
 - A menu bar icon lets you choose the terminal app (`Terminal`, `iTerm2`, `Ghostty`, `Warp`, `Rex`).
+- With Rex selected, the menu also offers a new session, a split pane (right or down), or a floating pane in the Rex window you used last.
 
 Icon source:
 - `assets/icons/negative.png` (converted to app icon during build)
@@ -66,4 +67,4 @@ Do not add `dist/iTermPortal.app` to Finder's toolbar. `dist/` is a disposable b
 On first use, macOS may prompt for Automation permissions so the app can read Finder context.
 Grant once; repeated clicks should run without prompts.
 
-Rex in "New window" mode also asks once for permission to control Rex.
+Rex in "New window", "New session", "Split right", "Split down" or "Floating pane" mode also asks once for permission to control Rex.

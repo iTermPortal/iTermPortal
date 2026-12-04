@@ -117,15 +117,30 @@ on resolveOpenMode()
 		if openMode is "new_terminal" then return "new_terminal"
 		if openMode is "new_window" then return "new_window"
 		if openMode is "new_tab" then return "new_tab"
+		if openMode is in {"new_session", "split_right", "split_down", "floating_pane"} then return openMode
 	on error
 		-- Fallback below.
 	end try
 	return "new_window"
 end resolveOpenMode
 
+-- Rex-only modes become the closest mode every terminal supports.
+on sharedOpenMode(openMode)
+	if openMode is "new_session" then return "new_window"
+	if openMode is in {"split_right", "split_down", "floating_pane"} then return "new_tab"
+	return openMode
+end sharedOpenMode
+
 on launchTerminal(targetPath)
 	set preferredTerminal to my resolvePreferredTerminal()
 	set openMode to my resolveOpenMode()
+
+	if preferredTerminal is "Rex" then
+		my launchRex(targetPath, openMode)
+		return
+	end if
+
+	set openMode to my sharedOpenMode(openMode)
 
 	if preferredTerminal is "iTerm" or preferredTerminal is "iTerm2" then
 		my launchITerm2(targetPath, openMode)
@@ -144,11 +159,6 @@ on launchTerminal(targetPath)
 
 	if preferredTerminal is "Warp" then
 		my launchWarp(targetPath, openMode)
-		return
-	end if
-
-	if preferredTerminal is "Rex" then
-		my launchRex(targetPath, openMode)
 		return
 	end if
 

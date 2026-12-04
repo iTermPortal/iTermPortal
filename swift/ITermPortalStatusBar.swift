@@ -10,6 +10,7 @@ private struct TerminalOption {
 private struct OpenModeOption {
     let title: String
     let value: String
+    let rexOnly: Bool
 }
 
 private let terminalOptions: [TerminalOption] = [
@@ -21,10 +22,28 @@ private let terminalOptions: [TerminalOption] = [
 ]
 
 private let openModeOptions: [OpenModeOption] = [
-    OpenModeOption(title: "New instance", value: "new_terminal"),
-    OpenModeOption(title: "New window", value: "new_window"),
-    OpenModeOption(title: "New tab", value: "new_tab")
+    OpenModeOption(title: "New instance", value: "new_terminal", rexOnly: false),
+    OpenModeOption(title: "New window", value: "new_window", rexOnly: false),
+    OpenModeOption(title: "New session", value: "new_session", rexOnly: true),
+    OpenModeOption(title: "New tab", value: "new_tab", rexOnly: false),
+    OpenModeOption(title: "Split right", value: "split_right", rexOnly: true),
+    OpenModeOption(title: "Split down", value: "split_down", rexOnly: true),
+    OpenModeOption(title: "Floating pane", value: "floating_pane", rexOnly: true)
 ]
+
+private let rexAppName = "Rex"
+
+// Must match sharedOpenMode in applescript/OpenTerminalHere.base.applescript.
+private func sharedOpenMode(_ mode: String) -> String {
+    switch mode {
+    case "new_session":
+        return "new_window"
+    case "split_right", "split_down", "floating_pane":
+        return "new_tab"
+    default:
+        return mode
+    }
+}
 
 private enum PreferenceStore {
     private static let defaultTerminal = "Terminal"
@@ -237,9 +256,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             item.state = appName == currentTerminal ? .on : .off
         }
 
-        let currentOpenMode = PreferenceStore.currentOpenMode()
-        for (mode, item) in openModeItems {
-            item.state = mode == currentOpenMode ? .on : .off
+        // Other terminals run a Rex-only mode as its shared equivalent, so that is the one checked.
+        let isRex = currentTerminal == rexAppName
+        let storedOpenMode = PreferenceStore.currentOpenMode()
+        let effectiveOpenMode = isRex ? storedOpenMode : sharedOpenMode(storedOpenMode)
+        for option in openModeOptions {
+            guard let item = openModeItems[option.value] else { continue }
+            item.isHidden = option.rexOnly && !isRex
+            item.state = option.value == effectiveOpenMode ? .on : .off
         }
     }
 
