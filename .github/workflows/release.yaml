@@ -284,11 +284,21 @@ jobs:
           set -euxo pipefail
           APP_PATH="dist/iTermPortal.app"
           HELPER_PATH="$APP_PATH/Contents/Library/LoginItems/iTermPortalMenu.app"
+          GHOSTTY_SERVICE_PATH="$APP_PATH/Contents/MacOS/iTermPortalGhosttyService"
 
           xattr -cr "$APP_PATH"
 
+          /usr/bin/codesign --remove-signature "$GHOSTTY_SERVICE_PATH" 2>/dev/null || true
           /usr/bin/codesign --remove-signature "$HELPER_PATH" 2>/dev/null || true
           /usr/bin/codesign --remove-signature "$APP_PATH" 2>/dev/null || true
+
+          # Sign every nested executable before sealing the outer app bundle.
+          /usr/bin/codesign --force \
+            --options runtime \
+            --timestamp \
+            --keychain "$KEYCHAIN_PATH" \
+            -s "$APPLE_SIGNING_IDENTITY" \
+            "$GHOSTTY_SERVICE_PATH"
 
           /usr/bin/codesign --force \
             --options runtime \
